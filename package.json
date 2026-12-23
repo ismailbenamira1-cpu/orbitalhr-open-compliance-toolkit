@@ -1,0 +1,32 @@
+{
+  "name": "orbitalhr-open-compliance-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dependency-free calendar-day and transparent workforce screening primitives",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage",
+    "check": "node --check src/index.js && node --check src/dates.js && node --check src/screening.js && node --check examples/demo.js",
+    "demo": "node examples/demo.js",
+    "prepack": "npm run check && npm test"
+  }
+}
